@@ -1,5 +1,6 @@
 import express from "express";
 import 'dotenv/config';
+import { Database } from "./Database/Database.js";
 
 const app = express();
 const PORT = process.env.PORT_SERVER;
@@ -20,8 +21,8 @@ app.get("/", (req, res) => {
 async function startServer() {
     try {
         // On initialise le pool UNE SEULE FOIS ici
-        // await Database.initPool(); 
-        // console.log("✅ Database pool initialized");
+        await Database.initPool(); 
+        console.log("✅ Database pool initialized");
 
         app.listen(3000, () => {
             console.log(`🚀 Server running on http://localhost:${PORT}`);
